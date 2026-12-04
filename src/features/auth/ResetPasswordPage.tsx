@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import PasswordInput from "../../components/PasswordInput";
 import { useAuth } from "./AuthContext";
 
 // O link do e-mail abre esta página já com uma sessão temporária de recuperação.
@@ -47,15 +48,11 @@ export default function ResetPasswordPage() {
       )}
       <div className="cmd-field">
         <label htmlFor="nova-senha">Nova senha</label>
-        <input
+        <PasswordInput
           id="nova-senha"
-          className="cmd-input"
-          type="password"
-          minLength={6}
-          required
           autoComplete="new-password"
           value={senha}
-          onChange={(e) => setSenha(e.target.value)}
+          onChange={setSenha}
         />
       </div>
       <button type="submit" className="cmd-submit-btn" disabled={enviando}>

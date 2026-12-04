@@ -1,3 +1,9 @@
+html,
+body {
+  margin: 0;
+  background: #241a14;
+}
+
 .comanda-app {
   --bg: #241a14;
   --paper: #f4e9d8;
@@ -11,6 +17,7 @@
   box-sizing: border-box;
   background: var(--bg);
   min-height: 100vh;
+  min-height: 100dvh; /* altura real da tela no celular, descontando as barras do navegador */
   font-family: "DM Sans", sans-serif;
   color: var(--cream);
   padding: 28px 20px 60px;
@@ -547,4 +554,33 @@
 a.cmd-tab-btn {
   text-decoration: none;
   display: inline-block;
+}
+
+/* ---------- campo de senha com olhinho ---------- */
+.cmd-password {
+  position: relative;
+}
+.cmd-password .cmd-input {
+  padding-right: 44px;
+}
+.cmd-eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.cmd-eye-btn:hover,
+.cmd-eye-btn:focus-visible {
+  color: var(--brick);
+  outline: none;
 }

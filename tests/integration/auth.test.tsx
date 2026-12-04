@@ -104,4 +104,22 @@ describe("autenticação (integração)", () => {
     expect(await screen.findByRole("heading", { name: "Entrar" })).toBeInTheDocument();
     expect(fakeSupabase.session).toBeNull();
   });
+  it("tem o olhinho para ver a senha no login e na redefinição de senha", async () => {
+    const user = userEvent.setup();
+    renderApp("/");
+
+    await user.type(await screen.findByLabelText("Senha"), "segredo");
+    await user.click(screen.getByRole("button", { name: "Mostrar senha" }));
+    expect(screen.getByLabelText("Senha")).toHaveAttribute("type", "text");
+  });
+
+  it("/redefinir-senha também permite ver a nova senha", async () => {
+    fakeSupabase.loginDireto("ana@teste.com");
+    const user = userEvent.setup();
+    renderApp("/redefinir-senha");
+
+    const campo = await screen.findByLabelText("Nova senha");
+    await user.click(screen.getByRole("button", { name: "Mostrar senha" }));
+    expect(campo).toHaveAttribute("type", "text");
+  });
 });

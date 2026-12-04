@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Navigate } from "react-router-dom";
 import type { AuthError } from "@supabase/supabase-js";
+import PasswordInput from "../../components/PasswordInput";
 import { useAuth } from "./AuthContext";
 
 type Modo = "entrar" | "criar" | "esqueci";
@@ -93,15 +94,11 @@ export default function AuthPage() {
       {modo !== "esqueci" && (
         <div className="cmd-field">
           <label htmlFor="senha">Senha</label>
-          <input
+          <PasswordInput
             id="senha"
-            className="cmd-input"
-            type="password"
-            minLength={6}
-            required
             autoComplete={modo === "criar" ? "new-password" : "current-password"}
             value={senha}
-            onChange={(e) => setSenha(e.target.value)}
+            onChange={setSenha}
           />
         </div>
       )}
