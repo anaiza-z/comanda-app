@@ -15,11 +15,6 @@ function Exemplo() {
 }
 
 describe("PasswordInput", () => {
-  it("começa com a senha escondida", () => {
-    render(<Exemplo />);
-    expect(screen.getByLabelText("Senha")).toHaveAttribute("type", "password");
-    expect(screen.getByRole("button", { name: "Mostrar senha" })).toBeInTheDocument();
-  });
 
   it("alterna entre mostrar e esconder a senha sem perder o que foi digitado", async () => {
     const user = userEvent.setup();

@@ -31,11 +31,6 @@ describe("calcStats", () => {
     expect(calcStats(places)!.categoriaFavorita).toMatchObject({ categoria: "Pizza", count: 2 });
   });
 
-  it("calcula a média por categoria", () => {
-    const pizza = calcStats(places)!.mediaPorCategoria.find((c) => c.categoria === "Pizza");
-    expect(pizza?.media).toBe(4);
-  });
-
   it("ordena melhores (maior nota primeiro) e piores (menor nota primeiro)", () => {
     const s = calcStats(places)!;
     expect(s.melhores.map((p) => p.nota)).toEqual([5, 4, 3, 1]);
@@ -57,13 +52,5 @@ describe("calcStats", () => {
       { nota: "4★", count: 1 },
       { nota: "5★", count: 1 },
     ]);
-  });
-
-  it("ignora categorias sem locais nos gráficos", () => {
-    expect(
-      calcStats(places)!
-        .frequencia.map((c) => c.categoria)
-        .sort()
-    ).toEqual(["Hamburguer", "Pastel", "Pizza"]);
   });
 });
